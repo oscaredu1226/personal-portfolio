@@ -1,0 +1,89 @@
+<section id="certifications" class="section-padding">
+  <div class="section-container max-w-6xl">
+
+    <!-- TÍTULO -->
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center">
+      Certificaciones <span class="text-gradient">&amp;</span> Cursos
+    </h2>
+    <div class="title-underline mb-12"></div>
+
+    <!-- GRID -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <a
+        *ngFor="let cert of certifications; let i = index"
+        [href]="cert.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card-cyber group cursor-pointer animate-fade-in block transition"
+        [ngStyle]="{ 'animation-delay': i * 0.1 + 's' }"
+      >
+
+        <div class="flex items-start justify-between mb-3">
+          <!-- Award Icon -->
+          <div
+            class="p-2 rounded-lg bg-white/5
+           group-hover:bg-primary/10
+           transition-colors"
+          >
+            <svg
+              class="w-6 h-6 text-white/40
+             group-hover:text-primary
+             transition-colors"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <!-- Award original de lucide -->
+              <circle cx="12" cy="8" r="7"/>
+              <circle cx="12" cy="8" r="3"/>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+            </svg>
+          </div>
+
+          <!-- ExternalLink Icon -->
+          <svg
+            class="w-4 h-4 text-white/40
+           group-hover:text-primary
+           transition-colors"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </div>
+
+
+        <!-- Title -->
+        <h3
+          class="text-lg font-bold mb-2 group-hover:text-primary transition-colors"
+        >
+          {{ cert.title }}
+        </h3>
+
+        <!-- Platform / Year -->
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted-foreground">{{ cert.platform }}</span>
+          <span class="text-primary font-mono">{{ cert.year }}</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Footer text -->
+    <div class="mt-12 text-center">
+      <p class="text-muted-foreground">
+        Actualizando constantemente mis habilidades y conocimientos en las últimas tecnologías y tendencias.
+      </p>
+    </div>
+  </div>
+</section>
