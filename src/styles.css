@@ -1,1 +1,191 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -----------------------------------------------------
+   FUENTES (puedes cambiarlas si ya las cargas en index.html)
+------------------------------------------------------ */
+
+/* -----------------------------------------------------
+   THEME: VARIABLES (equivalente a tu proyecto React)
+   Notación HSL (como en shadcn)
+------------------------------------------------------ */
+
+:root {
+  /* Colores "brand" */
+  --cyber-cyan: 178 100% 50%;
+  --cyber-green: 145 80% 55%;
+
+  /* Paleta base (modo oscuro) */
+  --background: 222 47% 7%;
+  --foreground: 210 40% 98%;
+
+  --card: 222 47% 9%;
+  --card-foreground: 210 40% 98%;
+
+  --popover: 222 47% 9%;
+  --popover-foreground: 210 40% 98%;
+
+  --primary: 178 100% 50%;
+  --primary-foreground: 222 47% 7%;
+
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+
+  --accent: 217 33% 17%;
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 217 33% 22%;
+  --input: 217 33% 22%;
+  --ring: 178 100% 50%;
+
+  --radius: 0.75rem;
+
+  /* Sidebar (por si lo usas luego) */
+  --sidebar-background: 222 47% 7%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-primary: 178 100% 50%;
+  --sidebar-primary-foreground: 222 47% 7%;
+  --sidebar-accent: 217 33% 17%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 217 33% 22%;
+  --sidebar-ring: 178 100% 50%;
+}
+
+/* -----------------------------------------------------
+   BASE GLOBAL
+------------------------------------------------------ */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))];
+  font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+}
+
+/* Texto "muted" como en shadcn */
+.text-muted-foreground {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Fondo "muted" */
+.bg-muted {
+  background-color: hsl(var(--muted));
+}
+
+/* Cards genéricas (si usas bg-card / text-card-foreground) */
+.bg-card {
+  background-color: hsl(var(--card));
+}
+
+.text-card-foreground {
+  color: hsl(var(--card-foreground));
+}
+
+/* -----------------------------------------------------
+   UTILIDADES DE LAYOUT PARA TU PORTFOLIO
+------------------------------------------------------ */
+
+/* Padding vertical estándar de sección */
+.section-padding {
+  @apply py-16 md:py-20;
+}
+
+/* Contenedor centrado, alineado con max-w del diseño */
+.section-container {
+  @apply max-w-6xl mx-auto px-4;
+}
+
+/* "Card" grande que usas en hero, about, skills, etc. */
+.section-card {
+  @apply rounded-2xl bg-[#050910]/90 border border-white/5 px-6 py-10 md:px-10 md:py-12 shadow-[0_18px_45px_rgba(0,0,0,0.65)];
+}
+
+/* Títulos principales de sección */
+.section-title {
+  @apply text-3xl md:text-4xl font-semibold;
+}
+
+/* Card estilo "cyber" (similar a card-cyber del proyecto original) */
+.card-cyber {
+  @apply rounded-2xl bg-[#0B101A]/90 border border-[hsl(var(--border))]
+  shadow-[0_18px_45px_rgba(0,0,0,0.65)] px-6 py-8 md:px-10 md:py-9;
+}
+
+/* -----------------------------------------------------
+   TIPOGRAFÍA / DECORACIÓN
+------------------------------------------------------ */
+
+/* Gradiente de texto tipo brand */
+.text-gradient {
+  background-image: linear-gradient(
+    to right,
+    hsl(var(--cyber-cyan)),
+    hsl(var(--cyber-green))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Pequeña línea bajo títulos (puedes usarla donde quieras) */
+.title-underline {
+  @apply w-20 h-1 rounded-full bg-gradient-to-r from-cyber-cyan to-cyber-green mx-auto;
+}
+
+/* -----------------------------------------------------
+   CODIGO / MONO
+------------------------------------------------------ */
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+  Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+/* -----------------------------------------------------
+   UTILS EXTRA PARA EFECTO DASHBOARD / GRID
+------------------------------------------------------ */
+
+/* Si quieres aplicar la textura oscura de fondo al body (opcional)
+   En tu caso ya lo haces con el componente CodeBackground, pero la dejo aquí
+   por si la quieres reutilizar en contenedores internos. */
+.bg-cyber-grid {
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Sutil glow para bordes hover (usado en cards / botones si quieres) */
+.hover-glow:hover {
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
+}
+
+/* -----------------------------------------------------
+   ANIMACIONES SUAVES (puedes usarlas con class="fade-in", etc.)
+------------------------------------------------------ */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.5s ease-out both;
+}
