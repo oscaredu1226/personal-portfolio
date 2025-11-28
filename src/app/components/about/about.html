@@ -1,0 +1,96 @@
+<section id="about" class="section-padding bg-muted/20">
+  <div class="section-container max-w-6xl">
+
+    <!-- TÍTULO -->
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center">
+      Sobre <span class="text-gradient">mí</span>
+    </h2>
+    <div class="title-underline mb-12"></div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- TEXTO IZQUIERDA -->
+      <div class="space-y-6 animate-fade-in">
+        <p class="text-lg leading-relaxed text-foreground/90">
+          Soy un estudiante de
+          <span class="text-primary font-semibold">Ingeniería de Software</span>
+          con una profunda pasión por la
+          <span class="text-secondary font-semibold">ciberseguridad</span>.
+        </p>
+
+        <p class="text-lg leading-relaxed text-foreground/90">
+          Mi formación académica me ha permitido desarrollar sólidas bases en programación, desarrollo web,
+          redes y fundamentos de seguridad informática. Me especializo en identificar vulnerabilidades,
+          implementar medidas de protección y crear software seguro desde su concepción.
+        </p>
+
+        <p class="text-lg leading-relaxed text-foreground/90">
+          Constantemente busco aprender nuevas tecnologías y metodologías para mantenerme actualizado en
+          este campo en constante evolución. Mi objetivo es contribuir a un mundo digital más seguro.
+        </p>
+      </div>
+
+      <!-- CARDS DERECHA -->
+      <div class="grid gap-6">
+        <div
+          *ngFor="let item of highlights; let i = index"
+          class="card-cyber group cursor-pointer animate-fade-in"
+          [ngStyle]="{ 'animation-delay': i * 0.1 + 's' }"
+        >
+          <div class="flex items-start gap-4">
+            <div
+              class="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors"
+            >
+
+              <!-- ICONOS SVG -->
+              <ng-container [ngSwitch]="item.icon">
+
+                <!-- Code -->
+                <svg *ngSwitchCase="'code'"
+                     class="w-6 h-6 text-primary"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+
+                <!-- Shield -->
+                <svg *ngSwitchCase="'shield'"
+                     class="w-6 h-6 text-primary"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+
+                <!-- Terminal -->
+                <svg *ngSwitchCase="'terminal'"
+                     class="w-6 h-6 text-primary"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     viewBox="0 0 24 24">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+
+              </ng-container>
+
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold mb-2">
+                {{ item.title }}
+              </h3>
+              <p class="text-muted-foreground">
+                {{ item.description }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
