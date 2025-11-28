@@ -1,0 +1,88 @@
+<section id="skills" class="section-padding">
+  <div class="section-container max-w-6xl">
+
+    <!-- TÍTULO -->
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center">
+      Habilidades <span class="text-gradient">&amp;</span> Competencias
+    </h2>
+    <div class="title-underline mb-12"></div>
+
+    <!-- GRID -->
+    <div class="grid md:grid-cols-2 gap-8">
+      <div
+        *ngFor="let category of skillCategories; let i = index"
+        class="card-cyber group animate-fade-in"
+        [ngStyle]="{ 'animation-delay': i * 0.1 + 's' }"
+      >
+        <!-- Cabecera con icono -->
+        <div class="flex items-center gap-4 mb-6">
+          <div
+            class="p-3 bg-primary/10 rounded-lg group-hover:scale-110 transition-transform"
+          >
+            <!-- ÍCONOS SVG -->
+            <ng-container [ngSwitch]="category.icon">
+
+              <!-- Code2 -->
+              <svg *ngSwitchCase="'code'"
+                   class="w-7 h-7 text-primary"
+                   fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   viewBox="0 0 24 24">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+
+              <!-- Globe -->
+              <svg *ngSwitchCase="'globe'"
+                   class="w-7 h-7 text-primary"
+                   fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path
+                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+
+              <!-- Shield -->
+              <svg *ngSwitchCase="'shield'"
+                   class="w-7 h-7 text-primary"
+                   fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+
+              <!-- Users -->
+              <svg *ngSwitchCase="'users'"
+                   class="w-7 h-7 text-primary"
+                   fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+
+            </ng-container>
+          </div>
+
+          <h3 class="text-2xl font-bold">{{ category.title }}</h3>
+        </div>
+
+        <!-- Lista de skills -->
+        <div class="flex flex-wrap gap-3">
+          <span
+            *ngFor="let skill of category.skills"
+            class="px-4 py-2 bg-muted rounded-full text-sm font-medium border border-border
+                   hover:bg-primary/20 hover:text-primary hover:border-primary/50
+                   transition-all cursor-default"
+          >
+            {{ skill }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
