@@ -1,0 +1,22 @@
+<footer
+  class="relative z-10 bg-[#0A0E17]/90 border-t border-white/10 mt-16 py-6"
+>
+  <div
+    class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-white/70"
+  >
+    <!-- Texto izquierdo -->
+    <span class="text-center md:text-left">
+      © {{ currentYear }} Cyber Portfolio — Todos los derechos reservados.
+    </span>
+
+    <!-- Botón volver arriba -->
+    <button
+      type="button"
+      (click)="scrollToTop()"
+      class="flex items-center gap-2 text-cyber-green hover:text-cyber-cyan transition text-sm font-medium"
+    >
+      Volver arriba
+      <span class="text-lg">&lt;/&gt;</span>
+    </button>
+  </div>
+</footer>
