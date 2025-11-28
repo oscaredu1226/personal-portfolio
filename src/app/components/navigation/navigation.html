@@ -1,0 +1,81 @@
+<nav
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  [ngClass]="{
+    'bg-background/95 backdrop-blur-md shadow-lg border-b border-border':
+      isScrolled,
+    'bg-transparent': !isScrolled
+  }"
+>
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- LOGO -->
+      <button
+        (click)="scrollToSection('hero')"
+        class="text-xl font-bold text-gradient hover:scale-105 transition-transform"
+      >
+        &lt;Portfolio /&gt;
+      </button>
+
+      <!-- DESKTOP NAV -->
+      <div class="hidden md:flex items-center gap-8">
+        <button
+          *ngFor="let link of navLinks"
+          (click)="scrollToSection(link.id)"
+          class="text-foreground/80 hover:text-primary transition-colors relative group"
+        >
+          {{ link.name }}
+          <span
+            class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"
+          ></span>
+        </button>
+      </div>
+
+      <!-- MOBILE MENU BUTTON -->
+      <button
+        class="md:hidden text-foreground"
+        (click)="toggleMobileMenu()"
+      >
+        <!-- Icono MENU -->
+        <svg
+          *ngIf="!isMobileMenuOpen"
+          class="w-6 h-6"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round"
+          viewBox="0 0 24 24"
+        >
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+
+        <!-- Icono X -->
+        <svg
+          *ngIf="isMobileMenuOpen"
+          class="w-6 h-6"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round"
+          viewBox="0 0 24 24"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- MOBILE NAV -->
+    <div
+      *ngIf="isMobileMenuOpen"
+      class="md:hidden py-4 border-t border-border animate-fade-in"
+    >
+      <button
+        *ngFor="let link of navLinks"
+        (click)="scrollToSection(link.id)"
+        class="block w-full text-left py-2 text-foreground/80 hover:text-primary transition-colors"
+      >
+        {{ link.name }}
+      </button>
+    </div>
+  </div>
+</nav>
